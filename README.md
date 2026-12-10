@@ -4,6 +4,17 @@ A real-time social and chat app built with Flutter and Firebase. Users can publi
 
 I built this project to practice real-time systems and the BLoC/Cubit pattern, alongside the GetX-based apps I build professionally.
 
+[![Android APK](https://github.com/ahmedassr/one_t_chat/actions/workflows/android-apk.yml/badge.svg)](https://github.com/ahmedassr/one_t_chat/actions/workflows/android-apk.yml)
+[![Latest release](https://img.shields.io/github/v/release/ahmedassr/one_t_chat)](https://github.com/ahmedassr/one_t_chat/releases/latest)
+
+## Download
+
+**[⬇️ Download the latest Android APK](https://github.com/ahmedassr/one_t_chat/releases/latest/download/one_t_chat.apk)**
+
+All versions and release notes are on the [Releases page](https://github.com/ahmedassr/one_t_chat/releases).
+
+> To install, allow "Install unknown apps" for your browser or file manager on Android. The APK is a demo build signed with a debug key, and push notifications are turned off in it (see [Security Note](#security-note)).
+
 ## Features
 
 - **Authentication**: email and password sign-up and login with Firebase Authentication; the session is kept locally so returning users skip the login screen
@@ -92,9 +103,19 @@ lib/
    flutter run --dart-define=IMGBB_API_KEY=your_imgbb_key
    ```
 
+## CI/CD
+
+A GitHub Actions workflow ([`.github/workflows/android-apk.yml`](.github/workflows/android-apk.yml)) runs on every push to `develop`, on every published release, and on manual dispatch. It:
+
+1. Runs `flutter test`
+2. Builds a release APK, injecting the ImgBB key from the `IMGBB_API_KEY` repository secret
+3. Uploads the APK as a workflow artifact and attaches it to the release matching the `pubspec.yaml` version (`v<version>`)
+
+To ship a new version: bump `version` in `pubspec.yaml`, publish a GitHub release with the matching tag (for example `v1.1.0`), and the APK is built and attached automatically.
+
 ## Security Note
 
-Secrets are kept out of source control: the ImgBB key is injected at build time with `--dart-define`, and the service-account file is git-ignored.
+Secrets are kept out of source control: the ImgBB key is injected at build time with `--dart-define`, and the service-account file is git-ignored. The published APK deliberately does not include the service account, so push notifications do not work in the demo build.
 
 Signing FCM requests from the client is acceptable for a learning project but **not for production**, because any credential shipped inside an app can be extracted. In production, notifications should be sent from a trusted backend, for example a Cloud Function triggered when a new message document is created.
 
