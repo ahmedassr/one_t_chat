@@ -69,6 +69,8 @@ jobs:
           esac
           NAME="one_t_chat-${TAG}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$NAME"
+          # Stable name so releases/latest/download/one_t_chat.apk always works.
+          cp build/app/outputs/flutter-apk/app-release.apk one_t_chat.apk
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "file=$NAME" >> "$GITHUB_OUTPUT"
 
@@ -85,7 +87,7 @@ jobs:
           FILE: ${{ steps.meta.outputs.file }}
         run: |
           if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-            gh release upload "$TAG" "$FILE" --clobber --repo "$GITHUB_REPOSITORY"
+            gh release upload "$TAG" "$FILE" one_t_chat.apk --clobber --repo "$GITHUB_REPOSITORY"
             echo "Attached $FILE to release $TAG"
           else
             echo "No release named $TAG yet; APK is available as a workflow artifact only."
